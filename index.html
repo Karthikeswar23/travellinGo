@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travellin.Go</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button id="sidebar-toggle-btn" class="nav-icon-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="nav-middle">
+            <span class="brand-logo">Travellin.Go</span>
+        </div>
+        <div class="nav-right" style="display: flex; flex-wrap: wrap; flex-direction: row;">
+            <button id="search-toggle-btn" class="nav-icon-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button id="chat-toggle-btn" class="chat-pill-btn">
+                <i class="fa-solid fa-comment"></i> Chat
+            </button>
+        </div>
+    </nav>
+
+    <!-- Collapsible Sidebar containing the User Profile / Sign-In card -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <button id="sidebar-close-btn" class="close-btn"><i class="fa-solid fa-chevron-left"></i><span class="sidebar-title">Menu</span></button>
+            
+        </div>
+        
+        <div class="sidebar-body">
+            <!-- Integrated Custom Sign-In Card -->
+            <div class="auth-container">
+                <div class="heading">Sign In</div>
+                <form class="form" onsubmit="event.preventDefault(); alert('Signed in successfully!');">
+                    <input placeholder="E-mail" id="email" name="email" type="email" class="input" required />
+                    <input placeholder="Password" id="password" name="password" type="password" class="input" required />
+                    <span class="forgot-password"><a href="#">Forgot Password ?</a></span>
+                    <input value="Sign In" type="submit" class="login-button" />
+                </form>
+                <div class="social-account-container">
+                    <span class="title">Or Sign in with</span>
+                    <div class="social-accounts">
+                        <button class="social-button google">
+                            <svg viewBox="0 0 488 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
+                                <path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
+                            </svg>
+                        </button>
+                        <button class="social-button apple">
+                            <svg viewBox="0 0 384 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
+                                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path>
+                            </svg>
+                        </button>
+                        <button class="social-button twitter">
+                            <svg viewBox="0 0 512 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
+                                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <span class="agreement"><a href="#">Learn user licence agreement</a></span>
+            </div>
+
+            <!-- Configuration Options -->
+            <div class="sidebar-group">
+                <label class="group-label">Your Location</label>
+                <div class="location-input-row">
+                    <input type="text" id="user-location-input" class="brutalist-input" placeholder="e.g., Delhi" value="Delhi">
+                    <button id="detect-loc-btn" class="icon-btn-brutal" title="Detect Location"><i class="fa-solid fa-location-crosshairs"></i></button>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <label class="group-label">Travel Path Flowcharts</label>
+                <button id="view-active-flow-btn" class="sidebar-action-btn">Show Last Search Flow</button>
+            </div>
+
+            <div class="sidebar-group">
+                <label class="group-label">Appearance</label>
+                <div class="appearance-row">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-checkbox">
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <label class="group-label">Recent Destinations</label>
+                <div id="thread-history" class="thread-list">
+                    <p class="empty-msg">No searches recorded yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Panel -->
+    <main class="main-container">
+        
+        <!-- Search controller sub-nav overlay -->
+        <div id="search-panel" class="search-panel-container hidden">
+            <div class="search-tabs-row">
+                <button class="pill-tab active" data-tab="all">All</button>
+                <button class="pill-tab" data-tab="news">News</button>
+                <button class="pill-tab" data-tab="places">Places</button>
+                <button class="pill-tab" data-tab="transport">Transport</button>
+                <button class="pill-tab" data-tab="hotels">Hotels</button>
+            </div>
+            <div class="search-field-row">
+                <input type="text" id="search-input" class="search-pill-input" placeholder="Enter target Indian tourist place...">
+                <button id="search-submit-btn" class="search-go-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Horizontal Journey Canvas (Interactive workspace flow mapping) -->
+        <section id="flowchart-section" class="flow-canvas-container hidden">
+            <div class="canvas-header">
+                <h3><i class="fa-solid fa-diagram-project"></i> Travel possibilities</h3>
+                <span class="subtext">Pick up and drag any node to organize your workspace. Connection threads will follow.</span>
+            </div>
+            <!-- Canvas container wraps absolute layout -->
+            <div id="flowchart-canvas-wrapper">
+                <!-- SVG Wire Layer (Rendered underneath nodes) -->
+                <svg id="workflow-connections-svg"></svg>
+                <div id="flowchart-canvas" class="horizontal-flow-grid"></div>
+            </div>
+        </section>
+
+        <!-- Result Card Displays (NOT hidden by default to display the Welcome Dashboard on load) -->
+        <section id="results-display-area" class="results-layout">
+            <!-- Professional Welcome Hero (Renders instantly on opening the page) -->
+            <div id="welcome-hero" class="welcome-hero-container">
+                <h1>Where are we traveling today?</h1>
+                <div class="welcome-steps-row">
+                    <div class="step-card">
+                        <div class="step-num">1</div>
+                        <h3>Set Starting Point</h3>
+                        <p>Open the menu to specify where you are traveling from (default is Delhi/Hyderabad).</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">2</div>
+                        <h3>Search Destination</h3>
+                        <p>Type any Indian city or landmark to generate an interactive route workflow mapping flights, trains, and local transits.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">3</div>
+                        <h3>Analyze Safety & Risk Factors</h3>
+                        <p>Evaluate live local safety indices, inspect pricing structures, and query the assistant directly.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">4</div>
+                        <h3>Get Nearest Stays</h3>
+                        <p>Evaluate live local safety indices, inspect pricing structures, and query the assistant directly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Chat overlay screen widget -->
+        <section id="chat-overlay" class="chat-panel hidden">
+            <div class="chat-header">
+                <h3><i class="fa-solid fa-robot"></i> Travellin.Go Assistant</h3>
+                <button id="chat-close-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chat-box" class="chat-messages-container">
+                <div class="agent-msg bubble">Tell me where in India you'd like to travel! I'll outline the routes, news safety parameters, and hotels.</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input-field" class="chat-input-brutal" placeholder="Type travel question...">
+                <button id="chat-send-btn" class="chat-submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Rotating Gradient Loader -->
+    <div id="global-loader" class="loader-overlay hidden">
+        <div class="loader-content-wrapper">
+            <div class="loader"></div>
+            <div class="loader-text-row">
+                <span class="loader-letter">T</span>
+                <span class="loader-letter">R</span>
+                <span class="loader-letter">A</span>
+                <span class="loader-letter">V</span>
+                <span class="loader-letter">E</span>
+                <span class="loader-letter">L</span>
+                <span class="loader-letter">I</span>
+                <span class="loader-letter">N</span>
+                <span class="loader-letter">G</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
