@@ -8,6 +8,17 @@ const STATE = {
     chatHistory: []
 };
 
+// Escapes text before it is placed inside an innerHTML template, so text from
+// Gemini, web search results or the user is always shown as plain text.
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 const sidebar = document.getElementById("sidebar");
 const sidebarToggleBtn = document.getElementById("sidebar-toggle-btn");
 const sidebarCloseBtn = document.getElementById("sidebar-close-btn");
@@ -94,11 +105,12 @@ function initEventListeners() {
         }
     });
 
-    newChatBtn.addEventListener("click", () => {
-        STATE.chatHistory = [];
-        chatBox.innerHTML = `<div class="agent-msg bubble">New thread started! Ask me any travel questions.</div>`;
-        alert("Chat initialized.");
-    });
+    if (newChatBtn) {
+        newChatBtn.addEventListener("click", () => {
+            STATE.chatHistory = [];
+            chatBox.innerHTML = `<div class="agent-msg bubble">New thread started! Ask me any travel questions.</div>`;
+        });
+    }
 }
 
 function tryToAutoDetectLocation() {
@@ -184,10 +196,10 @@ function renderN8nWorkflow(data) {
         el.innerHTML = `
             ${hasInPort ? `<div class="n8n-node-port port-in"></div>` : ""}
             <div class="node-header">
-                <span>${category}</span>
+                <span>${escapeHtml(category)}</span>
             </div>
-            <div class="node-title">${title}</div>
-            ${pricing ? `<div class="node-pricing">${pricing}</div>` : ""}
+            <div class="node-title">${escapeHtml(title)}</div>
+            ${pricing ? `<div class="node-pricing">${escapeHtml(pricing)}</div>` : ""}
             ${hasOutPort ? `<div class="n8n-node-port port-out"></div>` : ""}
         `;
 
@@ -388,13 +400,13 @@ function renderResultsView(data) {
 
         newsDiv.innerHTML = `
             <div class="badge-row">
-                <span class="brutal-badge ${badgeColor}">Risk Status: ${data.news_risk.status}</span>
-                <span class="brutal-badge yellow">Risk Index: ${data.news_risk.risk_rate}</span>
+                <span class="brutal-badge ${badgeColor}">Risk Status: ${escapeHtml(data.news_risk.status)}</span>
+                <span class="brutal-badge yellow">Risk Index: ${escapeHtml(data.news_risk.risk_rate)}</span>
             </div>
             <h2>Latest Local Travel Advisory</h2>
-            <p style="margin-top: 10px; line-height: 1.5; font-weight:600;">${data.news_risk.summary}</p>
+            <p style="margin-top: 10px; line-height: 1.5; font-weight:600;">${escapeHtml(data.news_risk.summary)}</p>
             <p style="margin-top: 15px; font-size: 1.1rem; font-weight:800; color: var(--main-blue);">
-                Estimated Baseline Cost Per Person: ${data.estimated_total_cost_per_person || "Calculated during travel"}
+                Estimated Baseline Cost Per Person: ${escapeHtml(data.estimated_total_cost_per_person || "Calculated during travel")}
             </p>
         `;
         resultsDisplay.appendChild(newsDiv);
@@ -413,12 +425,12 @@ function renderResultsView(data) {
 
             card.innerHTML = `
                 <div>
-                    <h3 class="card-title">${place.name}</h3>
-                    <p class="card-description">${place.description || "Scenic and historic point of interest."}</p>
+                    <h3 class="card-title">${escapeHtml(place.name)}</h3>
+                    <p class="card-description">${escapeHtml(place.description || "Scenic and historic point of interest.")}</p>
                 </div>
                 <div class="card-meta-row">
-                    <span>⭐ ${place.rating || "4.5"}</span>
-                    <span class="card-price">Entry: ${place.entry_ticket || "Free"}</span>
+                    <span>⭐ ${escapeHtml(place.rating || "4.5")}</span>
+                    <span class="card-price">Entry: ${escapeHtml(place.entry_ticket || "Free")}</span>
                 </div>
             `;
             placesGrid.appendChild(card);
@@ -441,12 +453,12 @@ function renderResultsView(data) {
 
             card.innerHTML = `
                 <div>
-                    <h3 class="card-title">${hotel.name}</h3>
+                    <h3 class="card-title">${escapeHtml(hotel.name)}</h3>
                     <p class="card-description">Offers comfortable amenities, local accessibility, and excellent guest reviews.</p>
                 </div>
                 <div class="card-meta-row">
-                    <span>⭐ ${hotel.rating || "4.2"}</span>
-                    <span class="card-price">${hotel.price_per_night || "₹2,500/night"}</span>
+                    <span>⭐ ${escapeHtml(hotel.rating || "4.2")}</span>
+                    <span class="card-price">${escapeHtml(hotel.price_per_night || "₹2,500/night")}</span>
                 </div>
             `;
             hotelsGrid.appendChild(card);
@@ -474,7 +486,7 @@ function renderHistoryList() {
     STATE.history.forEach(loc => {
         const item = document.createElement("div");
         item.className = "thread-item";
-        item.innerHTML = `<span><i class="fa-solid fa-location-dot"></i> ${loc}</span> <i class="fa-solid fa-arrow-right-long"></i>`;
+        item.innerHTML = `<span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(loc)}</span> <i class="fa-solid fa-arrow-right-long"></i>`;
         item.addEventListener("click", () => {
             searchInput.value = loc;
             executeTravelQuery();
