@@ -3,204 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travellin.Go</title>
+    <title>TripMate.AI – Smart Travel Planner for India</title>
+    <meta name="description" content="TripMate.AI plans your India trip in minutes: destination ideas for your budget, a day-by-day itinerary, cost breakdown, food spots, routes, map and safety check.">
+    <meta name="theme-color" content="#1089d3">
+    <link rel="canonical" href="https://travellin-go.vercel.app/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TripMate.AI">
+    <meta property="og:title" content="TripMate.AI – Smart Travel Planner for India">
+    <meta property="og:description" content="Plan your India trip with an AI itinerary, budget breakdown, food spots, routes, map and safety check.">
+    <meta property="og:url" content="https://travellin-go.vercel.app/">
+    <meta name="twitter:card" content="summary">
+    <script>
+        /* Apply the saved or device theme before first paint, so there is no flash. */
+        (function () {
+            try {
+                var saved = localStorage.getItem("tm_theme");
+                var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
+    <!-- Icon set (inline, so no icon font has to download) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+            <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+            <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+            <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+            <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></symbol>
+            <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></symbol>
+            <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+            <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+            <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+            <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
+        </defs>
+    </svg>
+
+    <a class="skip-link" href="#planner">Skip to the trip planner</a>
+
     <!-- Main Navigation Bar -->
-    <nav class="navbar">
+    <header class="navbar">
         <div class="nav-left">
-            <button id="sidebar-toggle-btn" class="nav-icon-btn">
-                <i class="fa-solid fa-bars"></i>
+            <button id="sidebar-toggle-btn" class="nav-icon-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
             </button>
         </div>
         <div class="nav-middle">
-            <span class="brand-logo">Travellin.Go</span>
+            <a href="./" class="brand-logo" aria-label="TripMate.AI home">TripMate<span class="brand-dot">.AI</span></a>
         </div>
-        <div class="nav-right" style="display: flex; flex-wrap: wrap; flex-direction: row;">
-            <button id="search-toggle-btn" class="nav-icon-btn">
-                <i class="fa-solid fa-magnifying-glass"></i>
+        <div class="nav-right">
+            <button id="search-toggle-btn" class="nav-icon-btn" aria-label="Plan a new trip">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
             </button>
-            <button id="chat-toggle-btn" class="chat-pill-btn">
-                <i class="fa-solid fa-comment"></i> Chat
+            <button id="chat-toggle-btn" class="chat-pill-btn" aria-controls="chat-overlay" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Guide</span>
             </button>
         </div>
-    </nav>
+    </header>
 
-    <!-- Collapsible Sidebar containing the User Profile / Sign-In card -->
-    <div id="sidebar" class="sidebar">
+    <div id="backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu" aria-hidden="true">
         <div class="sidebar-header">
-            <button id="sidebar-close-btn" class="close-btn"><i class="fa-solid fa-chevron-left"></i><span class="sidebar-title">Menu</span></button>
-            
+            <button id="sidebar-close-btn" class="close-btn" aria-label="Close menu">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <span class="sidebar-title">Menu</span>
         </div>
-        
+
         <div class="sidebar-body">
-            <!-- Integrated Custom Sign-In Card -->
-            <div class="auth-container">
-                <div class="heading">Sign In</div>
-                <form class="form" onsubmit="event.preventDefault(); alert('Signed in successfully!');">
-                    <input placeholder="E-mail" id="email" name="email" type="email" class="input" required />
-                    <input placeholder="Password" id="password" name="password" type="password" class="input" required />
-                    <span class="forgot-password"><a href="#">Forgot Password ?</a></span>
-                    <input value="Sign In" type="submit" class="login-button" />
-                </form>
-                <div class="social-account-container">
-                    <span class="title">Or Sign in with</span>
-                    <div class="social-accounts">
-                        <button class="social-button google">
-                            <svg viewBox="0 0 488 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
-                                <path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
-                            </svg>
-                        </button>
-                        <button class="social-button apple">
-                            <svg viewBox="0 0 384 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
-                                <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"></path>
-                            </svg>
-                        </button>
-                        <button class="social-button twitter">
-                            <svg viewBox="0 0 512 512" height="1em" xmlns="http://www.w3.org/2000/svg" class="svg">
-                                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <span class="agreement"><a href="#">Learn user licence agreement</a></span>
-            </div>
-
-            <!-- Configuration Options -->
             <div class="sidebar-group">
-                <label class="group-label">Your Location</label>
+                <label class="group-label" for="user-location-input">Your starting city</label>
                 <div class="location-input-row">
-                    <input type="text" id="user-location-input" class="brutalist-input" placeholder="e.g., Delhi" value="Delhi">
-                    <button id="detect-loc-btn" class="icon-btn-brutal" title="Detect Location"><i class="fa-solid fa-location-crosshairs"></i></button>
+                    <input type="text" id="user-location-input" class="brutalist-input" placeholder="e.g., Delhi" value="Delhi" maxlength="80" autocomplete="address-level2">
+                    <button id="detect-loc-btn" class="icon-btn-brutal" title="Detect my location" aria-label="Detect my location">
+                        <svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg>
+                    </button>
                 </div>
             </div>
 
             <div class="sidebar-group">
-                <label class="group-label">Travel Path Flowcharts</label>
-                <button id="view-active-flow-btn" class="sidebar-action-btn">Show Last Search Flow</button>
+                <span class="group-label" id="flow-label">Travel path flowchart</span>
+                <button id="view-active-flow-btn" class="sidebar-action-btn" aria-describedby="flow-label">Show last trip's routes</button>
             </div>
 
             <div class="sidebar-group">
-                <label class="group-label">Appearance</label>
+                <span class="group-label" id="appearance-label">Appearance</span>
                 <div class="appearance-row">
-                    <span>Dark Mode</span>
+                    <span id="dark-mode-text">Dark mode</span>
                     <label class="switch">
-                        <input type="checkbox" id="dark-mode-checkbox">
+                        <input type="checkbox" id="dark-mode-checkbox" aria-labelledby="dark-mode-text">
                         <span class="slider-toggle"></span>
                     </label>
                 </div>
             </div>
 
             <div class="sidebar-group">
-                <label class="group-label">Recent Destinations</label>
+                <span class="group-label">Recent destinations</span>
                 <div id="thread-history" class="thread-list">
                     <p class="empty-msg">No searches recorded yet.</p>
                 </div>
             </div>
         </div>
-    </div>
+    </aside>
 
     <!-- Main Content Panel -->
-    <main class="main-container">
-        
-        <!-- Search controller sub-nav overlay -->
-        <div id="search-panel" class="search-panel-container hidden">
-            <div class="search-tabs-row">
-                <button class="pill-tab active" data-tab="all">All</button>
-                <button class="pill-tab" data-tab="news">News</button>
-                <button class="pill-tab" data-tab="places">Places</button>
-                <button class="pill-tab" data-tab="transport">Transport</button>
-                <button class="pill-tab" data-tab="hotels">Hotels</button>
-            </div>
-            <div class="search-field-row">
-                <input type="text" id="search-input" class="search-pill-input" placeholder="Enter target Indian tourist place...">
-                <button id="search-submit-btn" class="search-go-btn"><i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-        </div>
+    <main class="main-container" id="main">
 
-        <!-- Horizontal Journey Canvas (Interactive workspace flow mapping) -->
-        <section id="flowchart-section" class="flow-canvas-container hidden">
-            <div class="canvas-header">
-                <h3><i class="fa-solid fa-diagram-project"></i> Travel possibilities</h3>
-                <span class="subtext">Pick up and drag any node to organize your workspace. Connection threads will follow.</span>
-            </div>
-            <!-- Canvas container wraps absolute layout -->
-            <div id="flowchart-canvas-wrapper">
-                <!-- SVG Wire Layer (Rendered underneath nodes) -->
-                <svg id="workflow-connections-svg"></svg>
-                <div id="flowchart-canvas" class="horizontal-flow-grid"></div>
-            </div>
+        <!-- Hero + planner form -->
+        <section id="planner" class="planner-card" aria-labelledby="hero-title">
+            <h1 id="hero-title">Where to next? <span class="grad-text">Plan your India trip in minutes.</span></h1>
+            <p class="hero-sub">Tell us your budget, days and interests. Leave the destination empty and we will suggest places that fit.</p>
+
+            <form id="plan-form" class="plan-form" novalidate>
+                <div class="field">
+                    <label for="origin-input">Starting from</label>
+                    <input id="origin-input" name="origin" type="text" maxlength="80" value="Delhi" required autocomplete="address-level2" placeholder="e.g., Hyderabad">
+                </div>
+                <div class="field">
+                    <label for="destination-input">Destination <span class="optional">(optional)</span></label>
+                    <input id="destination-input" name="destination" type="text" maxlength="80" placeholder="e.g., Goa, or leave empty for ideas" autocomplete="off" enterkeyhint="search">
+                </div>
+                <div class="field">
+                    <label for="budget-input">Budget per person (₹) <span class="optional">(optional)</span></label>
+                    <input id="budget-input" name="budget" type="number" inputmode="numeric" min="500" max="10000000" step="500" placeholder="e.g., 15000">
+                </div>
+                <div class="field">
+                    <label for="days-input">Days</label>
+                    <input id="days-input" name="days" type="number" inputmode="numeric" min="1" max="14" value="3" required>
+                </div>
+                <div class="field">
+                    <label for="group-input">Travellers</label>
+                    <input id="group-input" name="group" type="number" inputmode="numeric" min="1" max="20" value="2" required>
+                </div>
+                <div class="field">
+                    <label for="food-input">Food preference</label>
+                    <select id="food-input" name="food">
+                        <option value="any">Anything</option>
+                        <option value="veg">Vegetarian</option>
+                        <option value="non-veg">Non-vegetarian</option>
+                    </select>
+                </div>
+
+                <fieldset class="field field-wide interests">
+                    <legend>Interests <span class="optional">(pick up to 8)</span></legend>
+                    <div class="chip-row" id="interest-chips">
+                        <label class="chip"><input type="checkbox" name="interest" value="beaches"><span>Beaches</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="temples"><span>Temples</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="nature"><span>Nature</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="adventure"><span>Adventure</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="history"><span>History</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="culture"><span>Culture</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="food"><span>Food</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="shopping"><span>Shopping</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="nightlife"><span>Nightlife</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="wildlife"><span>Wildlife</span></label>
+                        <label class="chip"><input type="checkbox" name="interest" value="relaxation"><span>Relaxation</span></label>
+                    </div>
+                </fieldset>
+
+                <p id="form-error" class="form-error field-wide" role="alert" hidden></p>
+
+                <div class="field-wide form-actions">
+                    <button type="submit" id="plan-submit-btn" class="primary-btn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span id="plan-submit-label">Plan my trip</span>
+                    </button>
+                </div>
+            </form>
         </section>
 
-        <!-- Result Card Displays (NOT hidden by default to display the Welcome Dashboard on load) -->
-        <section id="results-display-area" class="results-layout">
-            <!-- Professional Welcome Hero (Renders instantly on opening the page) -->
-            <div id="welcome-hero" class="welcome-hero-container">
-                <h1>Where are we traveling today?</h1>
-                <div class="welcome-steps-row">
-                    <div class="step-card">
-                        <div class="step-num">1</div>
-                        <h3>Set Starting Point</h3>
-                        <p>Open the menu to specify, where you are traveling from ?</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-num">2</div>
-                        <h3>Search Destination</h3>
-                        <p>Type any Indian city or landmark to generate an interactive route workflow mapping flights, trains, and local transits.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-num">3</div>
-                        <h3>Analyze Safety & Risk Factors</h3>
-                        <p>Evaluate live local safety indices, inspect pricing structures, and query the assistant directly.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-num">4</div>
-                        <h3>Get Nearest Stays</h3>
-                        <p>Evaluate live local safety indices, inspect pricing structures, and query the assistant directly.</p>
-                    </div>
+        <!-- Messages above the results (sample data, limits, notes) -->
+        <div id="banner" class="banner" role="status" hidden></div>
+
+        <!-- Welcome steps (shown until the first result) -->
+        <section id="welcome-hero" class="welcome-hero-container" aria-label="How it works">
+            <div class="welcome-steps-row">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h2>Tell us your trip</h2>
+                    <p>Start city, budget, number of days, group size and what you enjoy.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h2>Get a full plan</h2>
+                    <p>Itinerary, cost breakdown, restaurants, stays and three route options.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h2>Check safety and map</h2>
+                    <p>Recent news-based safety summary with sources, and an interactive map.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h2>Ask the guide</h2>
+                    <p>Chat with the virtual guide for local tips about your destination.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Interactive Chat overlay screen widget -->
-        <section id="chat-overlay" class="chat-panel hidden">
+        <!-- Destination suggestions (when no destination was given) -->
+        <section id="suggestions" class="suggestions" aria-live="polite" hidden></section>
+
+        <!-- Results -->
+        <section id="results" class="results" hidden aria-label="Your trip plan">
+            <header class="trip-header" id="trip-header"></header>
+
+            <div class="tabs-wrap">
+                <div id="result-tabs" class="result-tabs" role="tablist" aria-label="Trip plan sections">
+                    <button role="tab" class="pill-tab active" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+                    <button role="tab" class="pill-tab" id="tab-itinerary" aria-controls="panel-itinerary" aria-selected="false" tabindex="-1" data-tab="itinerary">Itinerary</button>
+                    <button role="tab" class="pill-tab" id="tab-budget" aria-controls="panel-budget" aria-selected="false" tabindex="-1" data-tab="budget">Budget</button>
+                    <button role="tab" class="pill-tab" id="tab-food" aria-controls="panel-food" aria-selected="false" tabindex="-1" data-tab="food">Food</button>
+                    <button role="tab" class="pill-tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-tab="map">Map</button>
+                    <button role="tab" class="pill-tab" id="tab-routes" aria-controls="panel-routes" aria-selected="false" tabindex="-1" data-tab="routes">Routes</button>
+                    <button role="tab" class="pill-tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" tabindex="-1" data-tab="safety">Safety</button>
+                    <button role="tab" class="pill-tab" id="tab-places" aria-controls="panel-places" aria-selected="false" tabindex="-1" data-tab="places">Places</button>
+                    <button role="tab" class="pill-tab" id="tab-stays" aria-controls="panel-stays" aria-selected="false" tabindex="-1" data-tab="stays">Stays</button>
+                </div>
+            </div>
+
+            <div id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
+            <div id="panel-itinerary" class="tab-panel" role="tabpanel" aria-labelledby="tab-itinerary" tabindex="0" hidden></div>
+            <div id="panel-budget" class="tab-panel" role="tabpanel" aria-labelledby="tab-budget" tabindex="0" hidden></div>
+            <div id="panel-food" class="tab-panel" role="tabpanel" aria-labelledby="tab-food" tabindex="0" hidden></div>
+            <div id="panel-map" class="tab-panel" role="tabpanel" aria-labelledby="tab-map" tabindex="0" hidden>
+                <div class="panel-card">
+                    <h2>Map</h2>
+                    <p id="map-status" class="muted" role="status">Open this tab to load the map.</p>
+                    <div id="map" class="map-box" aria-label="Interactive map of the destination"></div>
+                    <ul id="map-list" class="map-list"></ul>
+                    <p class="muted small">Map data © OpenStreetMap contributors. Road distance and time come from OpenStreetMap routing and are approximate.</p>
+                </div>
+            </div>
+            <div id="panel-routes" class="tab-panel" role="tabpanel" aria-labelledby="tab-routes" tabindex="0" hidden>
+                <div id="routes-summary"></div>
+
+                <!-- Interactive travel path flowchart (large screens) -->
+                <section id="flowchart-section" class="flow-canvas-container" aria-label="Travel path flowchart">
+                    <div class="canvas-header">
+                        <h2><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Travel path flowchart</h2>
+                        <span class="subtext">Drag any step to rearrange it. The connecting lines follow.</span>
+                        <div class="zoom-controls" role="group" aria-label="Flowchart zoom">
+                            <button id="zoom-out-btn" class="mini-btn" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                            <button id="zoom-in-btn" class="mini-btn" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                            <button id="zoom-fit-btn" class="mini-btn" aria-label="Fit flowchart to screen"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
+                        </div>
+                    </div>
+                    <div id="flowchart-canvas-wrapper">
+                        <div id="flowchart-sizer">
+                            <div id="flowchart-stage">
+                                <svg id="workflow-connections-svg" aria-hidden="true"></svg>
+                                <div id="flowchart-canvas" class="horizontal-flow-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Same routes as a vertical list (phones and small tablets) -->
+                <section id="route-list" class="route-list" aria-label="Route steps"></section>
+            </div>
+            <div id="panel-safety" class="tab-panel" role="tabpanel" aria-labelledby="tab-safety" tabindex="0" hidden></div>
+            <div id="panel-places" class="tab-panel" role="tabpanel" aria-labelledby="tab-places" tabindex="0" hidden></div>
+            <div id="panel-stays" class="tab-panel" role="tabpanel" aria-labelledby="tab-stays" tabindex="0" hidden></div>
+        </section>
+
+        <!-- Virtual travel guide (chat) -->
+        <section id="chat-overlay" class="chat-panel hidden" aria-label="TripMate.AI virtual guide" role="dialog" aria-modal="false">
             <div class="chat-header">
-                <h3><i class="fa-solid fa-robot"></i> Travellin.Go Assistant</h3>
-                <button id="new-chat-btn" class="close-btn" title="New chat" aria-label="Start a new chat"><i class="fa-solid fa-rotate-right"></i></button>
-                <button id="chat-close-btn" class="close-btn" title="Close chat" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+                <h2><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> TripMate.AI Guide</h2>
+                <div class="chat-header-actions">
+                    <button id="new-chat-btn" class="close-btn on-gradient" title="New chat" aria-label="Start a new chat">
+                        <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                    </button>
+                    <button id="chat-close-btn" class="close-btn on-gradient" title="Close chat" aria-label="Close chat">
+                        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+                    </button>
+                </div>
             </div>
-            <div id="chat-box" class="chat-messages-container">
-                <div class="agent-msg bubble">Tell me where in India you'd like to travel! I'll outline the routes, news safety parameters, and hotels.</div>
+            <div id="chat-box" class="chat-messages-container" role="log" aria-live="polite" aria-label="Chat messages">
+                <div class="agent-msg bubble">Hi! I am your TripMate.AI guide. Ask me about places, food, local transport or the best time to visit. Prices and ratings I mention are rough estimates.</div>
             </div>
+            <div id="chat-suggestions" class="chat-suggestions" aria-label="Suggested questions"></div>
             <div class="chat-input-row">
-                <input type="text" id="chat-input-field" class="chat-input-brutal" placeholder="Type travel question...">
-                <button id="chat-send-btn" class="chat-submit-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                <label for="chat-input-field" class="sr-only">Type your travel question</label>
+                <input type="text" id="chat-input-field" class="chat-input-brutal" placeholder="Type travel question..." maxlength="500" autocomplete="off" enterkeyhint="send">
+                <button id="chat-send-btn" class="chat-submit-btn" aria-label="Send message">
+                    <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- Custom Rotating Gradient Loader -->
-    <div id="global-loader" class="loader-overlay hidden">
+    <footer class="site-footer">
+        <p class="foot-brand">TripMate<span class="brand-dot">.AI</span></p>
+        <p>AI-powered travel planning for India. Prices, ratings and timings are estimates written by AI, so confirm fares and bookings on official sites such as IRCTC and airline pages.</p>
+        <p class="muted">Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
+    </footer>
+
+    <!-- Loading overlay -->
+    <div id="global-loader" class="loader-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="loader-status">
         <div class="loader-content-wrapper">
             <div class="loader"></div>
-            <div class="loader-text-row">
-                <span class="loader-letter">T</span>
-                <span class="loader-letter">R</span>
-                <span class="loader-letter">A</span>
-                <span class="loader-letter">V</span>
-                <span class="loader-letter">E</span>
-                <span class="loader-letter">L</span>
-                <span class="loader-letter">I</span>
-                <span class="loader-letter">N</span>
-                <span class="loader-letter">.</span>
-                <span class="loader-letter">G</span>
-                <span class="loader-letter">O</span>
+            <div class="loader-text-row" aria-hidden="true">
+                <span class="loader-letter">T</span><span class="loader-letter">R</span><span class="loader-letter">I</span><span class="loader-letter">P</span><span class="loader-letter">M</span><span class="loader-letter">A</span><span class="loader-letter">T</span><span class="loader-letter">E</span><span class="loader-letter">.</span><span class="loader-letter">A</span><span class="loader-letter">I</span>
             </div>
         </div>
+        <p id="loader-status" class="loader-status" role="status">Planning your trip…</p>
+        <button id="loader-cancel-btn" class="loader-cancel">Cancel</button>
     </div>
 
     <script src="script.js"></script>
